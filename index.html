@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forever & Always ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:linear-gradient(#fff,#ffe6ef);color:#6d4b57;overflow-x:hidden}
+
+/* 🔒 FULL SCREEN PASSWORD GUARD */
+#site-lock {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ffe6ef, #ffd1e3);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.lock-box {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(183,110,121,0.2);
+  max-width: 400px;
+  width: 100%;
+  border: 2px solid #ffb6c1;
+}
+.lock-box h2 { color: #b76e79; margin-bottom: 10px; }
+.lock-box p { font-size: 14px; color: #853e4b; margin-bottom: 20px; }
+.lock-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 25px;
+  border: 1.5px solid #b76e79;
+  text-align: center;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 15px;
+  color: #6d4b57;
+  background: #fff;
+}
+.lock-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  background: #b76e79;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.lock-btn:hover { background: #a35964; }
+.error-msg { color: #d9534f; font-size: 13px; margin-top: 10px; display: none; }
+
+/* Main Content Hidden Initially */
+#main-content { display: none; }
+
+section{padding:80px 8%;text-align:center}h1,h2{font-family:"Playfair Display",serif}
+
+/* Floating Music Button */
+.music-btn{position:fixed;top:20px;right:20px;z-index:1000;background:#b76e79;color:#fff;border:none;border-radius:50%;width:45px;height:45px;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(183,110,121,0.4);transition:0.3s}
+.music-btn:hover{transform:scale(1.1);background:#a35964}
+
+/* Hero Section */
+.hero{height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.btn{padding:14px 28px;border:none;border-radius:30px;background:#b76e79;color:#fff;cursor:pointer;font-weight:600;transition:.3s}
+.btn:hover{background:#a35964;transform:scale(1.05);box-shadow:0 5px 15px rgba(183,110,121,0.4)}
+
+.hearts span{position:absolute;bottom:-40px;font-size:24px;animation:rise linear infinite;color:#ff7aa8}
+@keyframes rise{to{transform:translateY(-120vh) rotate(360deg);opacity:0}}
+
+/* Counter Styling */
+.counter-title{margin-top:20px;font-size:18px;color:#853e4b;font-weight:600}
+.counter-box{display:flex;justify-content:center;gap:12px;margin:15px 0 25px}
+.time-card{background:white;padding:12px 16px;border-radius:15px;min-width:65px;box-shadow:0 8px 20px rgba(0,0,0,0.06);border:1px solid #ffe0ec}
+.time-card span{display:block;font-size:20px;font-weight:bold;color:#b76e79}
+
+/* Gallery & Lightbox */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.gallery-item{position:relative;overflow:hidden;border-radius:18px;height:250px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.gallery-item:hover img{transform:scale(1.08)}
+.gallery-overlay{position:absolute;inset:0;background:rgba(183,110,121,0.4);display:flex;align-items:center;justify-content:center;color:white;font-weight:600;opacity:0;transition:0.3s}
+.gallery-item:hover .gallery-overlay{opacity:1}
+
+.lightbox-modal{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(5px);justify-content:center;align-items:center;flex-direction:column;padding:20px}
+.lightbox-modal img{max-width:90%;max-height:70vh;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.3);border:3px solid white}
+.lightbox-caption{margin-top:15px;font-size:18px;color:#ffe6ef;text-align:center;max-width:600px}
+.lightbox-close{position:absolute;top:25px;right:35px;font-size:35px;color:white;cursor:pointer;transition:.3s}
+.lightbox-close:hover{color:#ff8bb8}
+
+/* Flip Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.flip{height:180px;perspective:1000px}.inner{position:relative;width:100%;height:100%;transition:1s;transform-style:preserve-3d}
+.flip:hover .inner{transform:rotateY(180deg)}.face{position:absolute;inset:0;border-radius:18px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;background:white;box-shadow:0 10px 20px rgba(0,0,0,.08);padding:15px;font-weight:600}
+.back{transform:rotateY(180deg);background:#ffd6e7;color:#853e4b}
+
+/* Letter Section */
+.pass-input{padding:12px 20px;border-radius:25px;border:1.5px solid #b76e79;outline:none;text-align:center;font-size:16px;margin-bottom:15px;color:#6d4b57;background:white}
+#letter{display:none;background:white;padding:30px;border-radius:20px;margin:20px auto 0;max-width:600px;box-shadow:0 10px 30px rgba(0,0,0,0.08);line-height:1.8;text-align:left}
+
+footer{text-align:center;padding:40px;background:rgba(255,255,255,0.4)}
+</style>
+</head>
+<body>
+
+<!-- 🔒 PASSWORD SCREEN -->
+<div id="site-lock">
+  <div class="lock-box">
+    <h2>Private Surprise ❤️</h2>
+    <p>Enter our special Passcode to open your gift!</p>
+    <input type="password" id="sitePass" class="lock-input" placeholder="Enter Password">
+    <button class="lock-btn" onclick="checkSitePassword()">Unlock Gift 🎁</button>
+    <div id="lockError" class="error-msg">Incorrect Password! Try again ❤️</div>
+  </div>
+</div>
+
+<!-- 🌐 MAIN WEBSITE CONTENT (PROTECTED) -->
+<div id="main-content">
+
+  <!-- 🎵 Music Player -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-piano-112199.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="hero">
+    <div class="hearts" id="hearts"></div>
+    <div>
+      <h1>Forever & Always ❤️</h1>
+      <p>Every love story is beautiful, but ours is my favorite.</p>
+      
+      <!-- ⏱️ Live Time Counter -->
+      <div class="counter-title">We've Been Together For:</div>
+      <div class="counter-box">
+        <div class="time-card"><span id="days">00</span>Days</div>
+        <div class="time-card"><span id="hours">00</span>Hours</div>
+        <div class="time-card"><span id="mins">00</span>Mins</div>
+        <div class="time-card"><span id="secs">00</span>Secs</div>
+      </div>
+      
+      <a href="#gallery"><button class="btn">Start Our Journey 🌹</button></a>
+    </div>
+  </div>
+
+  <!-- 📸 Memory Gallery with Lightbox -->
+  <section id="gallery">
+    <h2>Memory Gallery 📸</h2>
+    <p style="font-size:14px; margin-bottom:20px; opacity:0.8;">Click on any photo to open memory ❤️</p>
+    <div class="gallery">
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="photo4.png" alt="Memory 1" data-caption="My favourite picture with you ❤️">
+        <div class="gallery-overlay"><span>View Memory ✨</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="photo5.jpg" alt="Memory 2" data-caption="Your Smile 🌸">
+        <div class="gallery-overlay"><span>View Memory ✨</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="photo1.jpeg" alt="Memory 3" data-caption="First picture with you 🌹">
+        <div class="gallery-overlay"><span>View Memory ✨</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="photo6.png" alt="Memory 4" data-caption="Your favourite picture of me 💖">
+        <div class="gallery-overlay"><span>View Memory ✨</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Pop-up -->
+  <div id="lightbox" class="lightbox-modal" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="Popup Photo">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <section>
+    <h2>Reasons I Love You ❤️</h2><br>
+    <div class="cards">
+      <script>
+        const reasons=["Your smile","Your kindness","Your laugh","Your heart","Your support","Your hugs","Your honesty","Everything about you"];
+        document.write(reasons.map(r=>`<div class='flip'><div class='inner'><div class='face'>❤️ Hover Me</div><div class='face back'>${r}</div></div></div>`).join(""));
+      </script>
+    </div>
+  </section>
+
+  <!-- 🔒 Secret Letter Section -->
+  <section>
+    <h2>Open My Heart 🔒</h2><br>
+    <p style="margin-bottom:15px;">Enter your Secret PIN to unlock:</p>
+    <input type="password" id="passcode" class="pass-input" placeholder="Enter PIN"> <br>
+    <button class="btn" onclick="openLetter()">Open My Heart ❤️</button>
+    <div id="letter"><p id="text"></p></div>
+  </section>
+
+  <footer>
+    <h2>Every moment with you becomes my favorite memory.</h2>
+    <p>You are my today, my tomorrow, and every beautiful dream in between.<br>I love you forever ❤️</p><br>
+    <strong>Forever & Always</strong>
+  </footer>
+
+</div>
+
+<script>
+// 🔒 WEBSITE ACCESS PASSWORD & LETTER PIN
+const SITE_PASSWORD = "0512"; // ⚠️ Main Site Access Password (වෙනස් කරගන්න)
+const LETTER_SECRET = "2010/09/02"; // ⚠️ Letter Unlock PIN
+
+function checkSitePassword(){
+  const userPass = document.getElementById("sitePass").value;
+  if(userPass === SITE_PASSWORD){
+    document.getElementById("site-lock").style.display = "none";
+    document.getElementById("main-content").style.display = "block";
+  } else {
+    document.getElementById("lockError").style.display = "block";
+  }
+}
+
+// Floating Hearts
+for(let i=0;i<30;i++){
+  let s=document.createElement("span");
+  s.innerHTML="❤";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDuration=(5+Math.random()*6)+"s";
+  s.style.animationDelay=Math.random()*5+"s";
+  document.getElementById("hearts").appendChild(s);
+}
+
+// ⏱️ Live Counter Date
+const startDate = new Date("2025-05-20T00:00:00");
+
+function updateCounter() {
+  const diff = new Date() - startDate;
+  document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").innerText = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, '0');
+  document.getElementById("mins").innerText = String(Math.floor((diff / 1000 / 60) % 60)).padStart(2, '0');
+  document.getElementById("secs").innerText = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+}
+setInterval(updateCounter, 1000);
+
+// 🎵 Music Toggle
+const music = document.getElementById("bgMusic");
+function toggleMusic() {
+  if (music.paused) {
+    music.play();
+    document.getElementById("musicBtn").innerText = "🎶";
+  } else {
+    music.pause();
+    document.getElementById("musicBtn").innerText = "🎵";
+  }
+}
+
+// 📸 Lightbox Functions
+function openLightbox(element) {
+  const img = element.querySelector('img');
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox-caption').innerText = img.getAttribute('data-caption') || '';
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+
+// 🔒 Secret Letter Unlock
+function openLetter(){
+  const pass = document.getElementById("passcode").value;
+  
+  if(pass === LETTER_SECRET) {
+    document.getElementById("letter").style.display="block";
+    const msg="My love, thank you for filling my life with happiness. Every day with you is my favorite chapter. I promise to love you today, tomorrow, and always. You mean everything to me. ❤️";
+    let i=0;
+    const textElem = document.getElementById("text");
+    textElem.innerHTML="";
+    let t = setInterval(()=>{
+      textElem.innerHTML += msg[i++] || "";
+      if(i >= msg.length) clearInterval(t);
+    }, 35);
+  } else {
+    alert("Wrong PIN! Hint: Enter your favourite person's Birthday format (YYYY/MM/DD).");
+  }
+}
+</script>
+</body>
+</html>
